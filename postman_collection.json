@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "token analytics api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "token insight and hyperliquid wallet daily pnl endpoints"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "token insight",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vs_currency\": \"usd\",\n  \"history_days\": 30\n}"
+        },
+        "url": "{{baseUrl}}/api/token/chainlink/insight"
+      }
+    },
+    {
+      "name": "token insight (no body)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/token/bitcoin/insight"
+      }
+    },
+    {
+      "name": "hyperliquid daily pnl",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/hyperliquid/0x0000000000000000000000000000000000000000/pnl?start=2025-08-01&end=2025-08-07",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hyperliquid", "0x0000000000000000000000000000000000000000", "pnl"],
+          "query": [
+            { "key": "start", "value": "2025-08-01" },
+            { "key": "end", "value": "2025-08-07" }
+          ]
+        }
+      }
+    }
+  ]
+}
