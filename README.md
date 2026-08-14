@@ -5,6 +5,9 @@ node.js/express backend with two apis:
 1. **token insight** - fetches token market data from coingecko, builds a structured prompt, calls an ai model, and returns a validated json insight.
 2. **hyperliquid wallet daily pnl** - fetches a wallet's fills, funding and account state from hyperliquid and computes daily realized/unrealized pnl, fees, funding and equity.
 
+# working screenshot
+<img width="1072" height="189" alt="image" src="https://github.com/user-attachments/assets/7c93f5a9-dc52-479e-9a61-5f5b81cc7fb7" />
+
 ## setup
 
 ### 1. environment variables
